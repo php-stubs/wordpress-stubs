@@ -139877,6 +139877,41 @@ namespace {
     {
     }
     /**
+     * Determines whether KSES restricts the value of any attribute of an element.
+     *
+     * An attribute rule other than `required` and `valueless` restricts the value itself,
+     * for example `values` or `value_callback`.
+     *
+     * @since 7.1.4
+     * @access private
+     * @ignore
+     *
+     * @param array|bool $allowed_attributes The attributes KSES allows on the element.
+     * @return bool Whether KSES restricts the value of any attribute of the element.
+     */
+    function _wp_kses_restricts_attribute_values($allowed_attributes): bool
+    {
+    }
+    /**
+     * Determines whether a directive binds an attribute whose value KSES restricts.
+     *
+     * This only applies to elements for which KSES restricts the value of at least one
+     * attribute. On those elements, a `data-wp-bind` directive is reported unless it binds
+     * an attribute which KSES allows there with any value. KSES calls this to keep such a
+     * directive out of content saved by an author who cannot post unfiltered HTML.
+     *
+     * @since 7.1.4
+     * @access private
+     * @ignore
+     *
+     * @param string     $directive_name     The directive attribute name, in lowercase.
+     * @param array|bool $allowed_attributes The attributes KSES allows on the element.
+     * @return bool Whether the directive binds an attribute whose value KSES restricts.
+     */
+    function _wp_kses_directive_binds_value_restricted_attribute(string $directive_name, $allowed_attributes): bool
+    {
+    }
+    /**
      * Retrieves the current locale.
      *
      * If the locale is set, then it will filter the locale in the {@see 'locale'}
