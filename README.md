@@ -78,3 +78,29 @@ This package is versioned to match the WordPress version from which the stubs ar
 1. And run `./generate.sh`
 
 The `wordpress-stubs.php` file should now be updated.
+
+### Reviewing PHPStan annotation overrides
+
+Stub generation logs each overridden annotation as three lines: the symbol name,
+the original `Core:` tag, and the replacement `Map:` tag. The symbol line also
+includes `[similarity: N, recommendation: delete|review]`. Capture STDERR during
+generation, then analyze that log without regenerating stubs:
+
+```sh
+./generate.sh 2> overrides.log
+php8.5 recommend-phpstan-tags.php overrides.log > recommendations.json
+```
+
+Each JSON record contains `symbol`, `core`, `map`, `similarity`, `recommendation`,
+and `difference`. A similarity of **10** means the parsed annotations are identical
+after ignoring descriptions, formatting, global namespace prefixes, and union or
+intersection member order. Only these records receive a `delete` recommendation.
+
+Scores **0–9** estimate structural overlap and always require review. They are not
+probabilities, subtype checks, or proof that removing a map entry is safe. The
+report shows up to five differing features on each side. Templates include their
+name, variance, bound, and default in the identity check. Invalid annotations
+receive a score of 0 and require manual review.
+
+The command only reads the log; it does not modify the map or run generation.
+After accepting recommendations, regenerate once and run the full test suite.

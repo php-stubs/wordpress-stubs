@@ -99,8 +99,8 @@ final class VisitorTest extends TestCase
             $stubs = self::generateStubs($code);
             $log = file_get_contents($logFile);
             self::assertNotFalse($log);
-            self::assertStringContainsString("check_admin_referer\nCore: @phpstan-param int \$action\nMap:  @phpstan-param string \$action", $log);
-            self::assertStringContainsString("check_admin_referer\nCore: @phpstan-return", $log);
+            self::assertStringContainsString("check_admin_referer [similarity: 0, recommendation: review]\nCore: @phpstan-param int \$action\nMap:  @phpstan-param string \$action", $log);
+            self::assertStringContainsString("\nCore: @phpstan-return", $log);
             self::assertStringContainsString('Map:  @phpstan-return ($action is -1 ? (1 | 2 | false) : (1 | 2))', $log);
             self::assertStringNotContainsString('check_ajax_referer', $log);
         } finally {

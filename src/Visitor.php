@@ -553,8 +553,9 @@ class Visitor extends NodeVisitor
             $docComment->getText(),
             $this->additionalTagStrings[$name],
             static function (string $coreTag, string $mappedTag) use ($name): void {
+                $comparison = (new PhpStanTagSimilarity())->compare($coreTag, $mappedTag);
                 // phpcs:ignore Generic.PHP.ForbiddenFunctions.Found -- Report intentional overrides during generation.
-                error_log(sprintf("%s\nCore: %s\nMap:  %s", $name, str_replace(["\r", "\n"], ' ', $coreTag), str_replace(["\r", "\n"], ' ', $mappedTag)));
+                error_log(sprintf("%s [similarity: %d, recommendation: %s]\nCore: %s\nMap:  %s\n", $name, $comparison['similarity'], $comparison['recommendation'], str_replace(["\r", "\n"], ' ', $coreTag), str_replace(["\r", "\n"], ' ', $mappedTag)));
             }
         );
 
