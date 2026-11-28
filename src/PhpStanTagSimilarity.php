@@ -107,7 +107,8 @@ final class PhpStanTagSimilarity
             $properties['types'] = array_values($members);
         }
 
-        return ['node' => $node::class] + $properties;
+        // phpcs:ignore SlevomatCodingStandard.Classes.ModernClassNameReference.ClassNameReferencedViaFunctionCall -- Dynamic ::class requires PHP 8; support PHP 7.4.
+        return ['node' => get_class($node)] + $properties;
     }
 
     /**
