@@ -39525,7 +39525,11 @@ namespace {
          *
          * Note that the array is expected to be pre-sorted.
          *
+         * The serialized arguments are prefixed so that the resulting hash cannot
+         * collide with other `wp_hash()` values computed over serialized data.
+         *
          * @since 4.3.0
+         * @since 7.1.5 The hash is now domain-separated from other hashes.
          *
          * @param array $args The arguments to hash.
          * @return string Hashed nav menu arguments.
@@ -40431,6 +40435,7 @@ namespace {
          * Sanitize an input.
          *
          * @since 3.4.0
+         * @since 7.1.5 The value of an option setting is additionally sanitized with `sanitize_option()`.
          *
          * @param string|array $value The value to sanitize.
          * @return string|array|null|WP_Error Sanitized value, or `null`/`WP_Error` if invalid.
@@ -40546,6 +40551,7 @@ namespace {
          * Multidimensional helper function.
          *
          * @since 3.4.0
+         * @since 7.1.5 When creating, a non-array value is overridden with an array at every level, not only the last.
          *
          * @param array $root
          * @param array $keys
@@ -46489,6 +46495,7 @@ namespace {
          *
          * @since 3.2.0
          * @var string
+         * @phpstan-var 'AND'|'OR'|null
          */
         public $relation;
         /**
@@ -46625,6 +46632,18 @@ namespace {
          * @return array Sanitized array of query clauses.
          */
         public function sanitize_query($queries)
+        {
+        }
+        /**
+         * Sanitizes a 'relation' operator.
+         *
+         * @since 7.1.5
+         *
+         * @param mixed $relation Raw relation key from the query argument. Typically the string 'AND' or 'OR'.
+         * @return string Sanitized relation. Either 'AND' or 'OR'.
+         * @phpstan-return 'AND'|'OR'
+         */
+        public function sanitize_relation($relation)
         {
         }
         /**
@@ -60243,6 +60262,16 @@ namespace {
          * @var IXR_Error
          */
         public $error;
+        /**
+         * Flags that a pingback has already been processed in this instance of wp_xmlrpc_server.
+         *
+         * Prevents a single `system.multicall` request from processing an unbounded number of pingbacks.
+         *
+         * @since 7.1.5
+         *
+         * @var bool
+         */
+        protected $pingback_processed = \false;
         /**
          * Flags that the user authentication has failed in this instance of wp_xmlrpc_server.
          *
@@ -88699,6 +88728,17 @@ namespace {
         {
         }
         /**
+         * Checks whether the current user can attribute a comment to another user.
+         *
+         * @since 7.1.5
+         *
+         * @param int $author_id ID of the user the comment is being attributed to.
+         * @return bool Whether the comment can be attributed to the user.
+         */
+        protected function check_assign_author_permission($author_id)
+        {
+        }
+        /**
          * Checks a comment author email for validity.
          *
          * Accepts either a valid email address or empty string as a valid comment
@@ -98190,11 +98230,26 @@ namespace {
      *
      * @since 2.0.0
      * @since 5.5.0 A return value was added.
+     * @since 7.1.5 Moving a comment to another post is checked against the user's capabilities,
+     *              and the comment type can no longer be changed.
      *
      * @return int|WP_Error The value 1 if the comment was updated, 0 if not updated.
      *                      A WP_Error object on failure.
      */
     function edit_comment()
+    {
+    }
+    /**
+     * Checks that the current user may move a comment to another post.
+     *
+     * @since 7.1.5
+     * @access private
+     *
+     * @param WP_Comment $comment The comment being moved.
+     * @param int        $post_id ID of the post the comment is being moved to.
+     * @return true|WP_Error True if the comment may be moved to the post, WP_Error otherwise.
+     */
+    function _wp_check_comment_target_post(\WP_Comment $comment, int $post_id)
     {
     }
     /**
@@ -128284,6 +128339,7 @@ namespace {
      * of functions depending on the $option.
      *
      * @since 2.0.5
+     * @since 7.1.5 The `show_on_front` option is sanitized.
      *
      * @global wpdb $wpdb WordPress database abstraction object.
      *
@@ -156364,6 +156420,7 @@ namespace {
      * @since 2.5.0
      * @since 6.5.0 The function now always returns an array,
      *              even if the original arguments string cannot be parsed or is empty.
+     * @since 7.1.5 A hex or octal escape that decodes to <, >, " or ' produces a character reference.
      *
      * @param string $text Shortcode arguments list.
      * @return array Array of attribute values keyed by attribute name.
