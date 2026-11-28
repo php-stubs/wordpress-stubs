@@ -7,7 +7,7 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "johnpbloch/wordpress": "7.0.9"
+        "johnpbloch/wordpress": "7.1.3"
     },
     "minimum-stability": "stable",
     "config": {
