@@ -2,6 +2,7 @@
 <ruleset>
     <file>finder.php</file>
     <file>functionMap.php</file>
+    <file>recommend-phpstan-tags.php</file>
     <file>src/</file>
     <file>visitor.php</file>
     <file>tests/</file>

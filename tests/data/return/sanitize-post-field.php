@@ -26,7 +26,7 @@ assertType('array<int<0, max>>', sanitize_post_field('ancestors', Faker::mixed()
 assertType('array{41, 42, 43}', sanitize_post_field('ancestors', [41, 42, 43], $postId, Faker::string()));
 assertType('array{foo: 42}', sanitize_post_field('ancestors', ['foo' => 42], $postId, Faker::string()));
 // And retain list type - regardless of $context
-assertType('array<int<0, max>, int<0, max>>', sanitize_post_field('ancestors', Faker::list(), $postId, Faker::string()));
+assertType('list<int<0, max>>', sanitize_post_field('ancestors', Faker::list(), $postId, Faker::string()));
 
 // All other constant fields:
 
