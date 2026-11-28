@@ -82,7 +82,7 @@ final class PhpStanTagMerger
         } elseif ($tagValue instanceof PhpDoc\TypeAliasImportTagValueNode) {
             $target = $tagValue->importedAs ?? $tagValue->importedAlias;
         } elseif ($tagValue instanceof PhpDoc\ImplementsTagValueNode || $tagValue instanceof PhpDoc\ExtendsTagValueNode || $tagValue instanceof PhpDoc\UsesTagValueNode) {
-            $target = ltrim($tagValue->type->type->name, '\\');
+            $target = ltrim((string)$tagValue->type->type, '\\');
         } elseif ($tagValue instanceof PhpDoc\AssertTagValueNode) {
             $target = $tagValue->parameter;
         } elseif ($tagValue instanceof PhpDoc\InvalidTagValueNode) {
