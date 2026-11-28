@@ -220,7 +220,6 @@ return [
     'switch_to_blog' => [null, 'deprecated' => 'null'],
     'tag_exists' => ["(\$tag_name is 0 ? 0 : (\$tag_name is '' ? null : array{term_id: string, term_taxonomy_id: string}|null))"],
     'taxonomy_exists' => ['($taxonomy is non-falsy-string ? bool : false)', '@phpstan-assert-if-true' => '=non-falsy-string $taxonomy'],
-    'term_exists' => ["(\$term is 0 ? 0 : (\$term is '' ? null : (\$taxonomy is '' ? string|null : array{term_id: string, term_taxonomy_id: string}|null)))"],
     'the_attachment_link' => [null, 'deprecated' => 'false'],
     'the_author' => [null, 'deprecated' => "''", 'deprecated_echo' => 'true'],
     'the_author_posts_link' => [null, 'deprecated' => "''"],

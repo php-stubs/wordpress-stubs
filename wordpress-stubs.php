@@ -161240,7 +161240,18 @@ namespace {
      *               Returns an array of the term ID and the term taxonomy ID if the taxonomy is specified and the pairing exists.
      *               Returns 0 if term ID 0 is passed to the function.
      *
-     * @phpstan-return ($term is 0 ? 0 : ($term is '' ? null : ($taxonomy is '' ? string|null : array{term_id: string, term_taxonomy_id: string}|null)))
+     * @phpstan-return (
+     *     $term is null ? null : (
+     *         $term is 0 ? 0 : (
+     *             $taxonomy is '' ? int|null : (
+     *                 array{
+     *                     term_id: numeric-string,
+     *                     term_taxonomy_id: numeric-string,
+     *                 }|null
+     *             )
+     *         )
+     *     )
+     * )
      */
     function term_exists($term, $taxonomy = '', $parent_term = \null)
     {
