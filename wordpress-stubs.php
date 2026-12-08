@@ -64691,348 +64691,6 @@ namespace {
         }
     }
     /**
-     * Core class that contains an HTTP server used for collaborative editing.
-     *
-     * @since 7.0.0
-     * @access private
-     */
-    class WP_HTTP_Polling_Sync_Server
-    {
-        /**
-         * REST API namespace.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const REST_NAMESPACE = 'wp-sync/v1';
-        /**
-         * Awareness timeout in seconds. Clients that haven't updated
-         * their awareness state within this time are considered disconnected.
-         *
-         * @since 7.0.0
-         * @var int
-         */
-        const AWARENESS_TIMEOUT = 30;
-        /**
-         * Threshold used to signal clients to send a compaction update.
-         *
-         * @since 7.0.0
-         * @var int
-         */
-        const COMPACTION_THRESHOLD = 50;
-        /**
-         * Maximum total size (in bytes) of the request body.
-         *
-         * @since 7.0.0
-         * @var int
-         */
-        const MAX_BODY_SIZE = 16 * \MB_IN_BYTES;
-        /**
-         * Maximum number of rooms allowed per request.
-         *
-         * @since 7.0.0
-         * @var int
-         */
-        const MAX_ROOMS_PER_REQUEST = 50;
-        /**
-         * Maximum length of a single update data string.
-         *
-         * @since 7.0.0
-         * @var int
-         */
-        const MAX_UPDATE_DATA_SIZE = \MB_IN_BYTES;
-        /**
-         * Sync update type: compaction.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const UPDATE_TYPE_COMPACTION = 'compaction';
-        /**
-         * Sync update type: sync step 1.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const UPDATE_TYPE_SYNC_STEP1 = 'sync_step1';
-        /**
-         * Sync update type: sync step 2.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const UPDATE_TYPE_SYNC_STEP2 = 'sync_step2';
-        /**
-         * Sync update type: regular update.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const UPDATE_TYPE_UPDATE = 'update';
-        /**
-         * Constructor.
-         *
-         * @since 7.0.0
-         *
-         * @param WP_Sync_Storage $storage Storage backend for sync updates.
-         */
-        public function __construct(\WP_Sync_Storage $storage)
-        {
-        }
-        /**
-         * Registers REST API routes.
-         *
-         * @since 7.0.0
-         */
-        public function register_routes(): void
-        {
-        }
-        /**
-         * Checks if the current user has permission to access a room.
-         *
-         * @since 7.0.0
-         *
-         * @param WP_REST_Request $request The REST request.
-         * @return bool|WP_Error True if user has permission, otherwise WP_Error with details.
-         */
-        public function check_permissions(\WP_REST_Request $request)
-        {
-        }
-        /**
-         * Validates that the request body does not exceed the maximum allowed size.
-         *
-         * Runs as the route-level validate_callback, after per-arg schema
-         * validation has already passed.
-         *
-         * @since 7.0.0
-         *
-         * @param WP_REST_Request $request The REST request.
-         * @return true|WP_Error True if valid, WP_Error if the body is too large.
-         */
-        public function validate_request(\WP_REST_Request $request)
-        {
-        }
-        /**
-         * Handles request: stores sync updates and awareness data, and returns
-         * updates the client is missing.
-         *
-         * @since 7.0.0
-         *
-         * @param WP_REST_Request $request The REST request.
-         * @return WP_REST_Response|WP_Error Response object or error.
-         */
-        public function handle_request(\WP_REST_Request $request)
-        {
-        }
-    }
-    /**
-     * WP_Sync_Storage interface
-     *
-     * @package WordPress
-     */
-    interface WP_Sync_Storage
-    {
-        /**
-         * Adds a sync update to a given room.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room   Room identifier.
-         * @param mixed  $update Serializable sync update, opaque to the storage implementation.
-         * @return bool True on success, false on failure.
-         */
-        public function add_update(string $room, $update): bool;
-        /**
-         * Gets awareness state for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room Room identifier.
-         * @return array<int, mixed> Awareness state.
-         */
-        public function get_awareness_state(string $room): array;
-        /**
-         * Gets the current cursor for a given room. This should return a monotonically
-         * increasing integer that represents the last update that was returned for the
-         * room during the current request. This allows clients to retrieve updates
-         * after a specific cursor on subsequent requests.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room Room identifier.
-         * @return int Current cursor for the room.
-         */
-        public function get_cursor(string $room): int;
-        /**
-         * Gets the total number of stored updates for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room Room identifier.
-         * @return int Total number of updates.
-         */
-        public function get_update_count(string $room): int;
-        /**
-         * Retrieves sync updates from a room for a given client and cursor. Updates
-         * from the specified client should be excluded.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room   Room identifier.
-         * @param int    $cursor Return updates after this cursor.
-         * @return array<int, mixed> Sync updates.
-         */
-        public function get_updates_after_cursor(string $room, int $cursor): array;
-        /**
-         * Removes updates from a room that are older than the provided cursor.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room   Room identifier.
-         * @param int    $cursor Remove updates with markers < this cursor.
-         * @return bool True on success, false on failure.
-         */
-        public function remove_updates_before_cursor(string $room, int $cursor): bool;
-        /**
-         * Sets awareness state for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @param string            $room      Room identifier.
-         * @param array<int, mixed> $awareness Serializable awareness state.
-         * @return bool True on success, false on failure.
-         */
-        public function set_awareness_state(string $room, array $awareness): bool;
-    }
-    /**
-     * Core class that provides an interface for storing and retrieving sync
-     * updates and awareness data during a collaborative session.
-     *
-     * Data is stored as post meta on a dedicated post per room of a custom post type.
-     *
-     * @since 7.0.0
-     *
-     * @access private
-     */
-    class WP_Sync_Post_Meta_Storage implements \WP_Sync_Storage
-    {
-        /**
-         * Post type for sync storage.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const POST_TYPE = 'wp_sync_storage';
-        /**
-         * Meta key for awareness state.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const AWARENESS_META_KEY = 'wp_sync_awareness_state';
-        /**
-         * Meta key for sync updates.
-         *
-         * @since 7.0.0
-         * @var string
-         */
-        const SYNC_UPDATE_META_KEY = 'wp_sync_update_data';
-        /**
-         * Adds a sync update to a given room.
-         *
-         * @since 7.0.0
-         *
-         * @global wpdb $wpdb WordPress database abstraction object.
-         *
-         * @param string $room   Room identifier.
-         * @param mixed  $update Sync update.
-         * @return bool True on success, false on failure.
-         */
-        public function add_update(string $room, $update): bool
-        {
-        }
-        /**
-         * Gets awareness state for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @global wpdb $wpdb WordPress database abstraction object.
-         *
-         * @param string $room Room identifier.
-         * @return array<int, mixed> Awareness state.
-         */
-        public function get_awareness_state(string $room): array
-        {
-        }
-        /**
-         * Sets awareness state for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @global wpdb $wpdb WordPress database abstraction object.
-         *
-         * @param string            $room      Room identifier.
-         * @param array<int, mixed> $awareness Serializable awareness state.
-         * @return bool True on success, false on failure.
-         */
-        public function set_awareness_state(string $room, array $awareness): bool
-        {
-        }
-        /**
-         * Gets the current cursor for a given room.
-         *
-         * The cursor is set during get_updates_after_cursor() and represents the
-         * highest meta_id seen for the room's sync updates.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room Room identifier.
-         * @return int Current cursor for the room.
-         */
-        public function get_cursor(string $room): int
-        {
-        }
-        /**
-         * Gets the number of updates stored for a given room.
-         *
-         * @since 7.0.0
-         *
-         * @param string $room Room identifier.
-         * @return int Number of updates stored for the room.
-         */
-        public function get_update_count(string $room): int
-        {
-        }
-        /**
-         * Retrieves sync updates from a room after the given cursor.
-         *
-         * @since 7.0.0
-         *
-         * @global wpdb $wpdb WordPress database abstraction object.
-         *
-         * @param string $room   Room identifier.
-         * @param int    $cursor Return updates after this cursor (meta_id).
-         * @return array<int, mixed> Sync updates.
-         */
-        public function get_updates_after_cursor(string $room, int $cursor): array
-        {
-        }
-        /**
-         * Removes updates from a room that are older than the given cursor.
-         *
-         * @since 7.0.0
-         *
-         * @global wpdb $wpdb WordPress database abstraction object.
-         *
-         * @param string $room   Room identifier.
-         * @param int    $cursor Remove updates with meta_id < this cursor.
-         * @return bool True on success, false on failure.
-         */
-        public function remove_updates_before_cursor(string $room, int $cursor): bool
-        {
-        }
-    }
-    /**
      * Customize Media Control class.
      *
      * @since 4.2.0
@@ -65946,6 +65604,17 @@ namespace {
      * @since 3.4.0
      *
      * @see WP_Customize_Setting
+     *
+     * @phpstan-type Header_Image_Data array{
+     *     attachment_id?: int,
+     *     url?: string,
+     *     thumbnail_url?: string,
+     *     timestamp?: int,
+     *     width?: int,
+     *     height?: int,
+     *     alt_text?: string,
+     *     attachment_parent?: int,
+     * }
      */
     final class WP_Customize_Header_Image_Setting extends \WP_Customize_Setting
     {
@@ -65966,6 +65635,35 @@ namespace {
          * @return true Always returns true.
          */
         public function update($value)
+        {
+        }
+        /**
+         * Sanitizes a header value.
+         *
+         * The value is expected to be one of the following:
+         *
+         * - An array of header image data, with the keys `attachment_id`, `url`, `thumbnail_url`, `timestamp`, `width`,
+         *   `height`, `alt_text`, and `attachment_parent`, as supplied by {@see get_uploaded_header_images()}. Any other
+         *   key is discarded.
+         * - An array with a `choice` key, being the legacy format in which any of the other accepted values is nested.
+         * - The string `remove-header`, `random-default-image`, or `random-uploaded-image`.
+         * - A string corresponding to one of the keys for the array returned by {@see get_uploaded_header_images()}, or
+         *   one of the keys for the array passed into {@see register_default_headers()}.
+         *
+         * @since 7.1.1
+         *
+         * @see WP_Customize_Header_Image_Setting::update()
+         * @see Custom_Image_Header::set_header_image()
+         *
+         * @param mixed $value Value to sanitize.
+         * @return array|string|WP_Error|null Sanitized value, or `null`/`WP_Error` if invalid. The array holds
+         *                                    the header image data, or that data nested under a `choice` key,
+         *                                    before the `customize_sanitize_header_image_data` filter, which
+         *                                    may return anything, is applied to it.
+         *
+         * @phpstan-return array<mixed, mixed>|string|WP_Error|null
+         */
+        public function sanitize($value)
         {
         }
     }
@@ -88876,6 +88574,7 @@ namespace {
          * Checks if a given REST request has access to update a comment.
          *
          * @since 4.7.0
+         * @since 7.1.0 Target post permissions are checked when a comment's parent post is changed.
          *
          * @param WP_REST_Request $request Full details about the request.
          * @return true|WP_Error True if the request has access to update the item, error object otherwise.
@@ -89069,6 +88768,23 @@ namespace {
          * @return bool True if the content is allowed, false otherwise.
          */
         protected function check_is_comment_content_allowed($prepared_comment)
+        {
+        }
+        /**
+         * Checks that a post can receive a comment or a note from the current user.
+         *
+         * Used when creating a note and when changing the parent post of an existing
+         * comment or note, so that attaching content to a post is authorized the same
+         * way whichever path it arrives by.
+         *
+         * @since 7.1.0
+         *
+         * @param int             $post_id Target post ID.
+         * @param WP_REST_Request $request Full details about the request.
+         * @param bool            $is_note Optional. Whether the comment is a note. Default false.
+         * @return true|WP_Error True if the post can receive the comment, error object otherwise.
+         */
+        protected function check_target_post_permission(int $post_id, \WP_REST_Request $request, bool $is_note = \false)
         {
         }
     }
@@ -103627,8 +103343,11 @@ namespace {
      * Checks for "Site Wide Only: true" for backward compatibility.
      *
      * @since 3.0.0
+     * @since 7.1.1 The `$plugin` path is normalized with `plugin_basename()` and `trim()`,
+     *              matching how `activate_plugin()` resolves it.
      *
-     * @param string $plugin Path to the plugin file relative to the plugins directory.
+     * @param string $plugin Path to the plugin file. Accepts a path relative to the plugins
+     *                       directory, or an absolute path, with or without surrounding whitespace.
      * @return bool True if plugin is network only, false otherwise.
      */
     function is_network_only_plugin($plugin)
@@ -118807,48 +118526,6 @@ namespace {
      * @phpstan-return ($extra_attributes is empty ? string : non-falsy-string)
      */
     function get_block_wrapper_attributes($extra_attributes = array())
-    {
-    }
-    /**
-     * Determines whether real-time collaboration is enabled.
-     *
-     * If the WP_ALLOW_COLLABORATION constant is false,
-     * collaboration is always disabled regardless of the database option.
-     * Otherwise, falls back to the 'wp_collaboration_enabled' option.
-     *
-     * @since 7.0.0
-     *
-     * @return bool Whether real-time collaboration is enabled.
-     */
-    function wp_is_collaboration_enabled()
-    {
-    }
-    /**
-     * Determines whether real-time collaboration is allowed.
-     *
-     * If the WP_ALLOW_COLLABORATION constant is false,
-     * collaboration is not allowed and cannot be enabled.
-     * The constant defaults to true, unless the WP_ALLOW_COLLABORATION
-     * environment variable is set to string "false".
-     *
-     * @since 7.0.0
-     *
-     * @return bool Whether real-time collaboration is enabled.
-     */
-    function wp_is_collaboration_allowed()
-    {
-    }
-    /**
-     * Injects the real-time collaboration setting into a global variable.
-     *
-     * @since 7.0.0
-     *
-     * @access private
-     *
-     * @global string $pagenow The filename of the current screen.
-     * @phpstan-return void
-     */
-    function wp_collaboration_inject_setting()
     {
     }
     /**
@@ -160125,6 +159802,7 @@ namespace {
      * Gets the header image data.
      *
      * @since 3.4.0
+     * @since 7.1.1 The `width` and `height` are cast to non-negative integers.
      *
      * @global array $_wp_default_headers
      *
@@ -162293,10 +161971,13 @@ namespace {
      *
      * @since 3.0.0
      * @since 4.9.0 This function was moved from wp-admin/includes/ms.php so it's no longer Multisite specific.
+     * @since 7.0.3 Added the `$user_id` parameter, which is sent with the `personal_options_update` action.
+     *
+     * @param int $user_id Optional. The ID of the user whose email is being changed. Defaults to `$_POST['user_id']` if set, otherwise 0.
      *
      * @global WP_Error $errors WP_Error object.
      */
-    function send_confirmation_on_profile_email()
+    function send_confirmation_on_profile_email($user_id = 0)
     {
     }
     /**
