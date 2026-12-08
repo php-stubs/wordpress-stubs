@@ -16,7 +16,7 @@ assertType('non-falsy-string', get_shortcode_regex(Faker::array()));
 
 assertType('non-falsy-string', get_shortcode_atts_regex());
 
-assertType('string', get_tag_regex(Faker::string()));
+assertType("''|non-falsy-string", get_tag_regex(Faker::string()));
 assertType("''", get_tag_regex(''));
 assertType("''", get_tag_regex('0'));
 assertType('non-falsy-string', get_tag_regex('div'));
