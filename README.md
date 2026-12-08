@@ -15,7 +15,7 @@ core functions, classes and interfaces, **globals are not included**.
 These stubs can help plugin and theme developers leverage static analysis tools
 like [PHPStan](https://github.com/phpstan/phpstan).
 
-The stubs are generated from [@johnpbloch's package](https://github.com/johnpbloch/wordpress-core)
+The stubs are generated from [official WordPress.org release archives](https://wordpress.org/download/releases/)
 using [php-stubs/generator](https://github.com/php-stubs/generator).
 
 ### Requirements
@@ -73,11 +73,21 @@ This package is versioned to match the WordPress version from which the stubs ar
 
 1. Run modern PHP version
 1. Clone this repository and `cd` into it
-1. Update `"johnpbloch/wordpress": "x.x.x"` in `source/composer.json` with the desired version
+1. In `source/composer.json`, update the `wordpress/core` requirement and package version,
+   and the package's `dist.url` to the matching official ZIP archive.
+   For an initial release, use a Composer version such as `7.2.0` and an archive named `wordpress-7.2.zip`.
 1. Run `composer update`
 1. And run `./generate.sh`
 
 The `wordpress-stubs.php` file should now be updated.
+
+Composer downloads the selected release directly from WordPress.org into
+`source/wordpress` using `johnpbloch/wordpress-core-installer`.
+To update only the source dependencies, run `composer --working-dir=source/ update`.
+
+`release-latest-versions.sh` reads the WordPress.org stable-check API and generates
+the latest five releases for each configured branch. Initial releases such as
+`7.2` receive a `v7.2.0` stub tag. The script creates local commits and tags.
 
 ### Reviewing PHPStan annotation overrides
 

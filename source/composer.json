@@ -1,4 +1,21 @@
 {
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "wordpress/core",
+                "version": "7.1.5",
+                "type": "wordpress-core",
+                "dist": {
+                    "url": "https://downloads.wordpress.org/release/wordpress-7.1.5.zip",
+                    "type": "zip"
+                },
+                "require": {
+                    "johnpbloch/wordpress-core-installer": "^2.0"
+                }
+            }
+        }
+    ],
     "require": {
         "php": "~7.3 || ~8.0",
         "ext-gettext": "*",
@@ -7,9 +24,12 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "johnpbloch/wordpress": "7.1.5"
+        "wordpress/core": "7.1.5"
     },
     "minimum-stability": "stable",
+    "extra": {
+        "wordpress-install-dir": "wordpress"
+    },
     "config": {
         "allow-plugins": {
             "johnpbloch/wordpress-core-installer": true
