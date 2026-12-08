@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 
-# @TODO See https://github.com/johnpbloch/build-wp/blob/master/files/run.sh
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")"
 
 Do_release()
 {
-    local VERSION="$1"
-    local SED_EXP
+    local WP_VERSION="$1"
+    local VERSION="$WP_VERSION"
+    local COMPOSER_JSON
+    if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+        VERSION="${VERSION}.0"
+    fi
 
     echo "Releasing ${VERSION} version ..."
 
@@ -17,9 +21,15 @@ Do_release()
         return 0
     fi
 
-    # Get new version
-    printf -v SED_EXP 's#\\("johnpbloch/wordpress"\\): "[0-9]\\+\\.[0-9]\\+\\.[0-9]\\+"#\\1: "%s"#' "${VERSION}"
-    sed -i -e "$SED_EXP" source/composer.json
+    # Keep Composer metadata and the official archive URL in sync.
+    COMPOSER_JSON="$(jq --indent 4 --arg version "$VERSION" --arg wp_version "$WP_VERSION" '
+        .require["wordpress/core"] = $version
+        | (.repositories[] | select(.type == "package" and .package.name == "wordpress/core") | .package) |= (
+            .version = $version
+            | .dist.url = ("https://downloads.wordpress.org/release/wordpress-" + $wp_version + ".zip")
+        )
+    ' source/composer.json)"
+    printf '%s\n' "$COMPOSER_JSON" > source/composer.json
     composer run-script post-install-cmd
 
     # Generate stubs
@@ -31,26 +41,20 @@ Do_release()
     git tag "v${VERSION}"
 }
 
-CORE_JSON="$(wget -q -O- "https://packagist.org/packages/johnpbloch/wordpress-core.json")"
+CORE_JSON="$(wget -q -O- "https://api.wordpress.org/core/stable-check/1.0/")"
 
-# @TODO Use branches!
-#for MINOR in                        4.7 4.8 4.9 \
-#        5.0 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 5.9 \
-#        6.0 6.1 6.2 6.3 6.4 6.5 6.6 6.7 6.8 6.9 \
-for MINOR in \
-        6.9 \
-        7.0; do
-    # Find latest version
-    printf -v JQ_FILTER '.package.versions[].version | select(test("^%s\\\\.%s\\\\.\\\\d+$"))' "${MINOR%.*}" "${MINOR#*.}"
-    LATEST_FIVE="$(jq -r "$JQ_FILTER" <<<"$CORE_JSON" | sort -t "." -k 3 -g | tail -n 5)"
+MINOR="6.9"
 
-    if [ -z "${LATEST_FIVE}" ]; then
-        echo "No version for ${MINOR}!"
-        echo
-        continue
-    fi
+# Find latest version
+LATEST_FIVE="$(jq -r --arg minor "$MINOR" 'keys[] | select(test("^[0-9]+\\.[0-9]+(\\.[0-9]+)?$")) | select(. == $minor or startswith($minor + "."))' <<<"$CORE_JSON" | sort -V | tail -n 5)"
 
-    while read -r PATCH; do
-        Do_release "${PATCH}"
-    done <<<"${LATEST_FIVE}"
+if [ -z "${LATEST_FIVE}" ]; then
+    echo "No version for ${MINOR}!"
+    echo
+    exit 0
+fi
+
+mapfile -t PATCH_VERSIONS <<<"${LATEST_FIVE}"
+for PATCH in "${PATCH_VERSIONS[@]}"; do
+    Do_release "${PATCH}"
 done
