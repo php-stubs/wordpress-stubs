@@ -21,4 +21,4 @@ register_post_type(Faker::string(), Faker::array());
 
 // Correct $post_type
 register_post_type('post_type', Faker::array());
-register_post_type(Faker::intersection(Faker::lowercaseString(), Faker::nonEmptyString()), Faker::array());
+register_post_type(Faker::intersection(Faker::lowercaseString(), Faker::nonFalsyString()), Faker::array());

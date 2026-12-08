@@ -15,7 +15,7 @@ namespace PhpStubs\WordPress\Core\Tests;
 use function PHPStan\Testing\assertType;
 
 assertType('bool', Faker::wpQuery()->query_vars_changed);
-assertType('bool|string', Faker::wpQuery()->query_vars_hash);
+assertType('(lowercase-string&non-falsy-string)|false', Faker::wpQuery()->query_vars_hash);
 assertType('null', Faker::wpQuery()->init_query_flags());
 
 // WP_Query::query(): default fields value.

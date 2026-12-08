@@ -11,3 +11,5 @@ assertType('true', bool_from_yn('y'));
 assertType('false', bool_from_yn('n'));
 assertType('false', bool_from_yn('thing'));
 assertType('bool', bool_from_yn(Faker::string()));
+
+assertType('true', bool_from_yn('Y'));

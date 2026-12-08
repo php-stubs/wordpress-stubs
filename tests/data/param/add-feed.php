@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 use PhpStubs\WordPress\Core\Tests\Faker;
 
-$feedname = Faker::string();
+$feedname = Faker::nonEmptyString();
 
 function addFeedNotOkFirst(int $isCommentFeed): void {}
 function addFeedNotOkSecond(bool $isCommentFeed, int $feed): void {}
@@ -19,10 +19,10 @@ function addFeedCorrectNoParams(): void {}
 add_feed($feedname, ''); // Not a callable
 add_feed($feedname, static function (int $isCommentFeed): void {}); // Incorrect type for $isCommentFeed
 add_feed($feedname, static function (bool $isCommentFeed, int $feed): void {}); // Incorrect type for $feed
-add_feed($feedname, static function (bool $isCommentFeed, string $feed): int {return Faker::int();}); // Incorrect callback return type
+add_feed($feedname, static function (bool $isCommentFeed, string $feed): int {return Faker::int();}); // Return value is ignored
 add_feed($feedname, 'addFeedNotOkFirst'); // Incorrect type for $isCommentFeed
 add_feed($feedname, 'addFeedNotOkSecond'); // Incorrect type for $feed
-add_feed($feedname, 'addFeedNotOkReturn'); // Incorrect callback return type
+add_feed($feedname, 'addFeedNotOkReturn'); // Return value is ignored
 
 // Correct usages
 add_feed($feedname, static function (bool $isCommentFeed, string $feed): void {});

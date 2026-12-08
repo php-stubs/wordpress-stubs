@@ -23,9 +23,9 @@ assertType('string', wp_dropdown_languages());
 assertType('string', wp_dropdown_languages(['selected' => '']));
 
 // Void return type
-assertType('null', wp_dropdown_languages(['id' => $emptyStringOrNull, 'selected' => '']));
-assertType('null', wp_dropdown_languages(['name' => $emptyStringOrNull, 'selected' => '']));
-assertType('null', wp_dropdown_languages(['id' => $emptyStringOrNull, 'name' => $emptyStringOrNull, 'selected' => '']));
+assertType('string|null', wp_dropdown_languages(['id' => $emptyStringOrNull, 'selected' => '']));
+assertType('string|null', wp_dropdown_languages(['name' => $emptyStringOrNull, 'selected' => '']));
+assertType('string|null', wp_dropdown_languages(['id' => $emptyStringOrNull, 'name' => $emptyStringOrNull, 'selected' => '']));
 
 // string return type
 assertType('string', wp_dropdown_languages(['id' => 'nonEmptyString', 'selected' => '']));

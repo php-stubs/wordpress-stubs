@@ -8,19 +8,19 @@ use function get_taxonomies_for_attachments;
 use function PHPStan\Testing\assertType;
 
 // Default
-assertType('array<int, string>', get_taxonomies_for_attachments());
-assertType('array<int, string>', get_taxonomies_for_attachments('names'));
+assertType('list<non-falsy-string>', get_taxonomies_for_attachments());
+assertType('list<non-falsy-string>', get_taxonomies_for_attachments('names'));
 
 // Objects
-assertType('array<string, WP_Taxonomy>', get_taxonomies_for_attachments('objects'));
+assertType('array<non-falsy-string, WP_Taxonomy>', get_taxonomies_for_attachments('objects'));
 
 // Unexpected
-assertType('array<string, WP_Taxonomy>', get_taxonomies_for_attachments('Hello'));
+assertType('array<non-falsy-string, WP_Taxonomy>', get_taxonomies_for_attachments('Hello'));
 
 // Unknown
-assertType('array<int|string, string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::string()));
+assertType('array<int<0, max>|non-falsy-string, non-falsy-string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::string()));
 
 // Unions
-assertType('array<int|string, string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union('names', 'objects')));
-assertType('array<int|string, string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union(Faker::string(), 'names')));
-assertType('array<int|string, string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union(Faker::string(), 'objects')));
+assertType('array<int<0, max>|non-falsy-string, non-falsy-string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union('names', 'objects')));
+assertType('array<int<0, max>|non-falsy-string, non-falsy-string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union(Faker::string(), 'names')));
+assertType('array<int<0, max>|non-falsy-string, non-falsy-string|WP_Taxonomy>', get_taxonomies_for_attachments(Faker::union(Faker::string(), 'objects')));

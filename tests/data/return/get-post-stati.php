@@ -8,20 +8,20 @@ use function get_post_stati;
 use function PHPStan\Testing\assertType;
 
 // Default
-assertType('array<string, string>', get_post_stati());
-assertType('array<string, string>', get_post_stati([]));
-assertType('array<string, string>', get_post_stati([], 'names'));
+assertType('array<non-falsy-string, non-falsy-string>', get_post_stati());
+assertType('array<non-falsy-string, non-falsy-string>', get_post_stati([]));
+assertType('array<non-falsy-string, non-falsy-string>', get_post_stati([], 'names'));
 
 // Objects
-assertType('array<string, stdClass>', get_post_stati([], 'objects'));
+assertType('array<non-falsy-string, stdClass>', get_post_stati([], 'objects'));
 
 // Unexpected
-assertType('array<string, stdClass>', get_post_stati([], 'Hello'));
+assertType('array<non-falsy-string, stdClass>', get_post_stati([], 'Hello'));
 
 // Unknown
-assertType('array<string, stdClass|string>', get_post_stati([], Faker::string()));
+assertType('array<non-falsy-string, stdClass|non-falsy-string>', get_post_stati([], Faker::string()));
 
 // Unions
-assertType('array<string, stdClass|string>', get_post_stati([], Faker::union('names', 'objects')));
-assertType('array<string, stdClass|string>', get_post_stati([], Faker::union(Faker::string(), 'names')));
-assertType('array<string, stdClass|string>', get_post_stati([], Faker::union(Faker::string(), 'objects')));
+assertType('array<non-falsy-string, stdClass|non-falsy-string>', get_post_stati([], Faker::union('names', 'objects')));
+assertType('array<non-falsy-string, stdClass|non-falsy-string>', get_post_stati([], Faker::union(Faker::string(), 'names')));
+assertType('array<non-falsy-string, stdClass|non-falsy-string>', get_post_stati([], Faker::union(Faker::string(), 'objects')));

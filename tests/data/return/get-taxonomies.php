@@ -8,14 +8,14 @@ use function get_taxonomies;
 use function PHPStan\Testing\assertType;
 
 // Default output
-assertType('array<string, string>', get_taxonomies([]));
-assertType('array<string, string>', get_taxonomies([], 'names'));
+assertType('array<non-falsy-string, non-falsy-string>', get_taxonomies([]));
+assertType('array<non-falsy-string, non-falsy-string>', get_taxonomies([], 'names'));
 
 // Objects output
-assertType('array<string, WP_Taxonomy>', get_taxonomies([], 'objects'));
+assertType('array<non-falsy-string, WP_Taxonomy>', get_taxonomies([], 'objects'));
 
 // Unexpected output
-assertType('array<string, WP_Taxonomy>', get_taxonomies([], 'Hello'));
+assertType('array<non-falsy-string, WP_Taxonomy>', get_taxonomies([], 'Hello'));
 
 // Unknown string output
-assertType('array<string, string|WP_Taxonomy>', get_taxonomies([], Faker::string()));
+assertType('array<non-falsy-string, non-falsy-string|WP_Taxonomy>', get_taxonomies([], Faker::string()));

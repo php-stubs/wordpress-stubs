@@ -13,12 +13,12 @@ assertType('null', paginate_links(['total' => 0, 'key' => 'value']));
 assertType('null', paginate_links(['total' => 1, 'key' => 'value']));
 
 // Returns list
-assertType('list<string>', paginate_links(['type' => 'array', 'key' => 'value']));
+assertType('list<string>|null', paginate_links(['type' => 'array', 'key' => 'value']));
 
 // Returns string
-assertType('string', paginate_links(['type' => 'plain', 'key' => 'value']));
-assertType('string', paginate_links(['type' => 'list', 'key' => 'value']));
-assertType('string', paginate_links(['type' => 'thing', 'key' => 'value']));
+assertType('string|null', paginate_links(['type' => 'plain', 'key' => 'value']));
+assertType('string|null', paginate_links(['type' => 'list', 'key' => 'value']));
+assertType('string|null', paginate_links(['type' => 'thing', 'key' => 'value']));
 
 // Returns string by default
-assertType('string', paginate_links(['key' => 'value']));
+assertType('string|null', paginate_links(['key' => 'value']));

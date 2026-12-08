@@ -12,8 +12,8 @@ assertType('array<int, WP_Term>', get_categories());
 assertType('array<int, WP_Term>', get_categories([]));
 
 // Requesting a count
-assertType('list<numeric-string>', get_categories(['fields' => 'count']));
-assertType('list<numeric-string>', get_categories(['fields' => 'count', 'foo' => 'bar']));
+assertType('list<0|decimal-int-string>', get_categories(['fields' => 'count']));
+assertType('list<0|decimal-int-string>', get_categories(['fields' => 'count', 'foo' => 'bar']));
 
 // Requesting names or slugs
 assertType('list<string>', get_categories(['fields' => 'names']));

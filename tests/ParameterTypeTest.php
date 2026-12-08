@@ -33,13 +33,11 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/add-feed.php',
             [
-                ["Parameter #2 \$callback of function add_feed expects callable(bool, string): void, '' given.", 19],
-                ['Parameter #2 $callback of function add_feed expects callable(bool, string): void, Closure(int): void given.', 20],
-                ['Parameter #2 $callback of function add_feed expects callable(bool, string): void, Closure(bool, int): void given.', 21],
-                ['Parameter #2 $callback of function add_feed expects callable(bool, string): void, Closure(bool, string): int given.', 22],
-                ["Parameter #2 \$callback of function add_feed expects callable(bool, string): void, 'addFeedNotOkFirst' given.", 23],
-                ["Parameter #2 \$callback of function add_feed expects callable(bool, string): void, 'addFeedNotOkSecond' given.", 24],
-                ["Parameter #2 \$callback of function add_feed expects callable(bool, string): void, 'addFeedNotOkReturn' given.", 25],
+                ["Parameter #2 \$callback of function add_feed expects callable(bool, non-empty-string): mixed, '' given.", 19],
+                ['Parameter #2 $callback of function add_feed expects callable(bool, non-empty-string): mixed, Closure(int): void given.', 20],
+                ['Parameter #2 $callback of function add_feed expects callable(bool, non-empty-string): mixed, Closure(bool, int): void given.', 21],
+                ["Parameter #2 \$callback of function add_feed expects callable(bool, non-empty-string): mixed, 'addFeedNotOkFirst' given.", 23],
+                ["Parameter #2 \$callback of function add_feed expects callable(bool, non-empty-string): mixed, 'addFeedNotOkSecond' given.", 24],
             ]
         );
     }
@@ -49,19 +47,19 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/add-menu-page.php',
             [
-                ["Parameter #5 \$callback of function add_menu_page expects ''|(callable(): mixed), 'notACallable' given.", 21],
-                ["Parameter #6 \$callback of function add_submenu_page expects ''|(callable(): mixed), 'notACallable' given.", 25],
-                ["Parameter #5 \$callback of function add_links_page expects ''|(callable(): mixed), 'notACallable' given.", 29],
-                ["Parameter #5 \$callback of function add_media_page expects ''|(callable(): mixed), 'notACallable' given.", 33],
-                ["Parameter #5 \$callback of function add_pages_page expects ''|(callable(): mixed), 'notACallable' given.", 37],
-                ["Parameter #5 \$callback of function add_posts_page expects ''|(callable(): mixed), 'notACallable' given.", 41],
-                ["Parameter #5 \$callback of function add_theme_page expects ''|(callable(): mixed), 'notACallable' given.", 45],
-                ["Parameter #5 \$callback of function add_users_page expects ''|(callable(): mixed), 'notACallable' given.", 49],
-                ["Parameter #5 \$callback of function add_options_page expects ''|(callable(): mixed), 'notACallable' given.", 53],
-                ["Parameter #5 \$callback of function add_plugins_page expects ''|(callable(): mixed), 'notACallable' given.", 57],
-                ["Parameter #5 \$callback of function add_comments_page expects ''|(callable(): mixed), 'notACallable' given.", 61],
-                ["Parameter #5 \$callback of function add_dashboard_page expects ''|(callable(): mixed), 'notACallable' given.", 65],
-                ["Parameter #5 \$callback of function add_management_page expects ''|(callable(): mixed), 'notACallable' given.", 69],
+                ["Parameter #5 \$callback of function add_menu_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 21],
+                ["Parameter #6 \$callback of function add_submenu_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 25],
+                ["Parameter #5 \$callback of function add_links_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 29],
+                ["Parameter #5 \$callback of function add_media_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 33],
+                ["Parameter #5 \$callback of function add_pages_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 37],
+                ["Parameter #5 \$callback of function add_posts_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 41],
+                ["Parameter #5 \$callback of function add_theme_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 45],
+                ["Parameter #5 \$callback of function add_users_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 49],
+                ["Parameter #5 \$callback of function add_options_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 53],
+                ["Parameter #5 \$callback of function add_plugins_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 57],
+                ["Parameter #5 \$callback of function add_comments_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 61],
+                ["Parameter #5 \$callback of function add_dashboard_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 65],
+                ["Parameter #5 \$callback of function add_management_page expects ''|(callable(): mixed)|null, 'notACallable' given.", 69],
             ]
         );
     }
@@ -165,7 +163,7 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/custom-background.php',
             [
-                ["Parameter #2 \$admin_image_div_callback of class Custom_Background constructor expects ''|(callable(): void), Closure(int): int given.", 20],
+                ["Parameter #2 \$admin_image_div_callback of class Custom_Background constructor expects ''|(callable(): mixed)|null, Closure(int): int given.", 20],
             ]
         );
     }
@@ -175,7 +173,7 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/custom-image-header.php',
             [
-                ["Parameter #2 \$admin_image_div_callback of class Custom_Image_Header constructor expects ''|(callable(): void), Closure(int): int given.", 20],
+                ["Parameter #2 \$admin_image_div_callback of class Custom_Image_Header constructor expects ''|(callable(): mixed)|null, Closure(int): int given.", 20],
             ]
         );
     }
@@ -259,8 +257,7 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/register-activation-hook.php',
             [
-                ['Parameter #2 $callback of function register_activation_hook expects callable(bool): void, Closure(string): void given.', 10],
-                ['Parameter #2 $callback of function register_activation_hook expects callable(bool): void, Closure(bool): int given.', 11],
+                ['Parameter #2 $callback of function register_activation_hook expects callable(bool): mixed, Closure(string): void given.', 10],
             ]
         );
     }
@@ -270,8 +267,7 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/register-deactivation-hook.php',
             [
-                ['Parameter #2 $callback of function register_deactivation_hook expects callable(bool): void, Closure(string): void given.', 10],
-                ['Parameter #2 $callback of function register_deactivation_hook expects callable(bool): void, Closure(bool): int given.', 11],
+                ['Parameter #2 $callback of function register_deactivation_hook expects callable(bool): mixed, Closure(string): void given.', 10],
             ]
         );
     }
@@ -294,13 +290,13 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/register-post-type.php',
             [
-                ["Parameter #1 \$post_type of function register_post_type expects lowercase-string&non-empty-string, '' given.", 13],
-                ["Parameter #1 \$post_type of function register_post_type expects lowercase-string&non-empty-string, 'PostType' given.", 14],
+                ["Parameter #1 \$post_type of function register_post_type expects lowercase-string&non-falsy-string, '' given.", 13],
+                ["Parameter #1 \$post_type of function register_post_type expects lowercase-string&non-falsy-string, 'PostType' given.", 14],
                 // Maybes
-                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-empty-string, non-empty-string given.', 17],
-                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-empty-string, non-falsy-string given.', 18],
-                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-empty-string, lowercase-string given.', 19],
-                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-empty-string, string given.', 20],
+                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-falsy-string, non-empty-string given.', 17],
+                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-falsy-string, non-falsy-string given.', 18],
+                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-falsy-string, lowercase-string given.', 19],
+                ['Parameter #1 $post_type of function register_post_type expects lowercase-string&non-falsy-string, string given.', 20],
             ]
         );
     }
@@ -326,8 +322,9 @@ class ParameterTypeTest extends IntegrationTest
         $this->analyse(
             __DIR__ . '/data/param/register-uninstall-hook.php',
             [
-                ['Parameter #2 $callback of function register_uninstall_hook expects callable(): void, Closure(bool): void given.', 10],
-                ['Parameter #2 $callback of function register_uninstall_hook expects callable(): void, Closure(): int given.', 11],
+                ['Parameter #2 $callback of function register_uninstall_hook expects (list{class-string, non-empty-string}&callable(): mixed)|callable-string, Closure(bool): void given.', 10],
+                ['Parameter #2 $callback of function register_uninstall_hook expects (list{class-string, non-empty-string}&callable(): mixed)|callable-string, Closure(): int given.', 11],
+                ['Parameter #2 $callback of function register_uninstall_hook expects (list{class-string, non-empty-string}&callable(): mixed)|callable-string, Closure(): void given.', 14],
             ]
         );
     }

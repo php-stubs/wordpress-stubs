@@ -4,10 +4,10 @@
             "type": "package",
             "package": {
                 "name": "wordpress/core",
-                "version": "7.1.5",
+                "version": "7.2.0",
                 "type": "wordpress-core",
                 "dist": {
-                    "url": "https://downloads.wordpress.org/release/wordpress-7.1.5.zip",
+                    "url": "https://downloads.wordpress.org/release/wordpress-7.2.zip",
                     "type": "zip"
                 },
                 "require": {
@@ -24,7 +24,7 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "wordpress/core": "7.1.5"
+        "wordpress/core": "7.2.0"
     },
     "minimum-stability": "stable",
     "extra": {

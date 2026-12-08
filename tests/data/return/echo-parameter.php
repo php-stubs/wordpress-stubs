@@ -75,7 +75,7 @@ assertType('null', wp_title('', $value));
 $value = false;
 assertType('string', comment_class('', null, null, $value));
 assertType('string|null', edit_term_link('', '', '', null, $value));
-assertType('string', get_calendar(['initial' => true, 'display' => $value]));
+assertType('string|null', get_calendar(['initial' => true, 'display' => $value]));
 assertType('string', next_posts(0, $value));
 assertType('string|null', post_type_archive_title('', $value));
 assertType('string', previous_posts(false));

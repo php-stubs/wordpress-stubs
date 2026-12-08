@@ -43,22 +43,18 @@ Do_release()
 
 CORE_JSON="$(wget -q -O- "https://api.wordpress.org/core/stable-check/1.0/")"
 
-#for MINOR in                        4.7 4.8 4.9 \
-#        5.0 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 5.9 \
-#        6.0 6.1 6.2 6.3 6.4 6.5 6.6 6.7 6.8 6.9 \
-for MINOR in \
-        7.0 7.1 7.2; do
-    # Find latest version
-    LATEST_FIVE="$(jq -r --arg minor "$MINOR" 'keys[] | select(test("^[0-9]+\\.[0-9]+(\\.[0-9]+)?$")) | select(. == $minor or startswith($minor + "."))' <<<"$CORE_JSON" | sort -V | tail -n 5)"
+MINOR="7.2"
 
-    if [ -z "${LATEST_FIVE}" ]; then
-        echo "No version for ${MINOR}!"
-        echo
-        continue
-    fi
+# Find latest version
+LATEST_FIVE="$(jq -r --arg minor "$MINOR" 'keys[] | select(test("^[0-9]+\\.[0-9]+(\\.[0-9]+)?$")) | select(. == $minor or startswith($minor + "."))' <<<"$CORE_JSON" | sort -V | tail -n 5)"
 
-    mapfile -t PATCH_VERSIONS <<<"${LATEST_FIVE}"
-    for PATCH in "${PATCH_VERSIONS[@]}"; do
-        Do_release "${PATCH}"
-    done
+if [ -z "${LATEST_FIVE}" ]; then
+    echo "No version for ${MINOR}!"
+    echo
+    exit 0
+fi
+
+mapfile -t PATCH_VERSIONS <<<"${LATEST_FIVE}"
+for PATCH in "${PATCH_VERSIONS[@]}"; do
+    Do_release "${PATCH}"
 done
