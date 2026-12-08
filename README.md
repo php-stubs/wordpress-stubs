@@ -114,3 +114,6 @@ receive a score of 0 and require manual review.
 
 The command only reads the log; it does not modify the map or run generation.
 After accepting recommendations, regenerate once and run the full test suite.
+
+This maintenance branch generates stubs for WordPress 7.1.x only.
+Use the matching branch for its function map, finder, visitor, and tests.
