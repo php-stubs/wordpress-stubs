@@ -64316,6 +64316,17 @@ namespace {
      * @since 3.4.0
      *
      * @see WP_Customize_Setting
+     *
+     * @phpstan-type Header_Image_Data array{
+     *     attachment_id?: int,
+     *     url?: string,
+     *     thumbnail_url?: string,
+     *     timestamp?: int,
+     *     width?: int,
+     *     height?: int,
+     *     alt_text?: string,
+     *     attachment_parent?: int,
+     * }
      */
     final class WP_Customize_Header_Image_Setting extends \WP_Customize_Setting
     {
@@ -64334,6 +64345,35 @@ namespace {
          * @param mixed $value The value to update.
          */
         public function update($value)
+        {
+        }
+        /**
+         * Sanitizes a header value.
+         *
+         * The value is expected to be one of the following:
+         *
+         * - An array of header image data, with the keys `attachment_id`, `url`, `thumbnail_url`, `timestamp`, `width`,
+         *   `height`, `alt_text`, and `attachment_parent`, as supplied by {@see get_uploaded_header_images()}. Any other
+         *   key is discarded.
+         * - An array with a `choice` key, being the legacy format in which any of the other accepted values is nested.
+         * - The string `remove-header`, `random-default-image`, or `random-uploaded-image`.
+         * - A string corresponding to one of the keys for the array returned by {@see get_uploaded_header_images()}, or
+         *   one of the keys for the array passed into {@see register_default_headers()}.
+         *
+         * @since 7.1.1
+         *
+         * @see WP_Customize_Header_Image_Setting::update()
+         * @see Custom_Image_Header::set_header_image()
+         *
+         * @param mixed $value Value to sanitize.
+         * @return array|string|WP_Error|null Sanitized value, or `null`/`WP_Error` if invalid. The array holds
+         *                                    the header image data, or that data nested under a `choice` key,
+         *                                    before the `customize_sanitize_header_image_data` filter, which
+         *                                    may return anything, is applied to it.
+         *
+         * @phpstan-return array<mixed, mixed>|string|WP_Error|null
+         */
+        public function sanitize($value)
         {
         }
     }
@@ -77016,6 +77056,7 @@ namespace {
          * Checks if a given REST request has access to update a comment.
          *
          * @since 4.7.0
+         * @since 7.1.0 Target post permissions are checked when a comment's parent post is changed.
          *
          * @param WP_REST_Request $request Full details about the request.
          * @return true|WP_Error True if the request has access to update the item, error object otherwise.
@@ -77209,6 +77250,23 @@ namespace {
          * @return bool True if the content is allowed, false otherwise.
          */
         protected function check_is_comment_content_allowed($prepared_comment)
+        {
+        }
+        /**
+         * Checks that a post can receive a comment or a note from the current user.
+         *
+         * Used when creating a note and when changing the parent post of an existing
+         * comment or note, so that attaching content to a post is authorized the same
+         * way whichever path it arrives by.
+         *
+         * @since 7.1.0
+         *
+         * @param int             $post_id Target post ID.
+         * @param WP_REST_Request $request Full details about the request.
+         * @param bool            $is_note Optional. Whether the comment is a note. Default false.
+         * @return true|WP_Error True if the post can receive the comment, error object otherwise.
+         */
+        protected function check_target_post_permission(int $post_id, \WP_REST_Request $request, bool $is_note = \false)
         {
         }
     }
@@ -91636,8 +91694,11 @@ namespace {
      * Checks for "Site Wide Only: true" for backward compatibility.
      *
      * @since 3.0.0
+     * @since 7.1.1 The `$plugin` path is normalized with `plugin_basename()` and `trim()`,
+     *              matching how `activate_plugin()` resolves it.
      *
-     * @param string $plugin Path to the plugin file relative to the plugins directory.
+     * @param string $plugin Path to the plugin file. Accepts a path relative to the plugins
+     *                       directory, or an absolute path, with or without surrounding whitespace.
      * @return bool True if plugin is network only, false otherwise.
      */
     function is_network_only_plugin($plugin)
@@ -146586,6 +146647,7 @@ namespace {
      * Gets the header image data.
      *
      * @since 3.4.0
+     * @since 7.1.1 The `width` and `height` are cast to non-negative integers.
      *
      * @global array $_wp_default_headers
      *
@@ -148752,10 +148814,13 @@ namespace {
      *
      * @since 3.0.0
      * @since 4.9.0 This function was moved from wp-admin/includes/ms.php so it's no longer Multisite specific.
+     * @since 7.0.3 Added the `$user_id` parameter, which is sent with the `personal_options_update` action.
+     *
+     * @param int $user_id Optional. The ID of the user whose email is being changed. Defaults to `$_POST['user_id']` if set, otherwise 0.
      *
      * @global WP_Error $errors WP_Error object.
      */
-    function send_confirmation_on_profile_email()
+    function send_confirmation_on_profile_email($user_id = 0)
     {
     }
     /**
