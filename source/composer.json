@@ -4,10 +4,10 @@
             "type": "package",
             "package": {
                 "name": "wordpress/core",
-                "version": "6.9.10",
+                "version": "6.9.11",
                 "type": "wordpress-core",
                 "dist": {
-                    "url": "https://downloads.wordpress.org/release/wordpress-6.9.10.zip",
+                    "url": "https://downloads.wordpress.org/release/wordpress-6.9.11.zip",
                     "type": "zip"
                 },
                 "require": {
@@ -24,7 +24,7 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "wordpress/core": "6.9.10"
+        "wordpress/core": "6.9.11"
     },
     "minimum-stability": "stable",
     "extra": {
